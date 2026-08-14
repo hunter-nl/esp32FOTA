@@ -51,6 +51,8 @@
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 
+String updateFwType = "-Unknown-";
+
 static int64_t getHTTPStream( esp32FOTA* fota, int partition );
 static int64_t getFileStream( esp32FOTA* fota, int partition );
 static int64_t getSerialStream( esp32FOTA* fota, int partition );
@@ -576,6 +578,8 @@ bool esp32FOTA::execOTA( int partition, bool restart_after )
         return false; // app partition is mandatory
     }
 
+	updateFwType = partition==U_FLASH?"Firmware":"FileSystem";
+	
     // call getHTTPStream
     int64_t updateSize = getStream( this, partition );
 
